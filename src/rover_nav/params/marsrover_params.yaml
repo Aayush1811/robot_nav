@@ -71,7 +71,7 @@ bt_navigator:
 controller_server:
   ros__parameters:
     use_sim_time: true
-    controller_frequency: 20.0
+    controller_frequency: 10.0
     costmap_update_timeout: 0.30
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
@@ -98,9 +98,9 @@ controller_server:
 
     FollowPath:
       plugin: "nav2_mppi_controller::MPPIController"
-      time_steps: 56
-      model_dt: 0.05                 # Matches 1 / controller_frequency (20 Hz)
-      batch_size: 2000               # Lower to 1000 if WSL/CPU lags
+      time_steps: 30
+      model_dt: 0.1                 # Matches 1 / controller_frequency (20 Hz)
+      batch_size: 800               # Lower to 1000 if WSL/CPU lags
       ax_max: 1.0
       ax_min: -1.0
       ay_max: 0.0
@@ -206,13 +206,13 @@ local_costmap:
           inf_is_valid: false        # Set true if empty rays return inf and ghost hits persist
           data_type: "LaserScan"
           raytrace_max_range: 12.0
-          raytrace_min_range: 0.25
+          raytrace_min_range: 0.85
           obstacle_max_range: 10.0
-          obstacle_min_range: 0.25
+          obstacle_min_range: 0.85
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
-        inflation_radius: 0.70       # Above inscribed (0.39 m); raise to ~0.85 if rear corners clip turns
+        inflation_radius: 0.85       # Above inscribed (0.39 m); raise to ~0.85 if rear corners clip turns
       always_send_full_costmap: true
 
 global_costmap:
@@ -242,14 +242,14 @@ global_costmap:
           inf_is_valid: false
           data_type: "LaserScan"
           raytrace_max_range: 12.0
-          raytrace_min_range: 0.25
+          raytrace_min_range: 0.85
           obstacle_max_range: 10.0
-          obstacle_min_range: 0.25
+          obstacle_min_range: 0.85
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
-        inflation_radius: 0.75
-      always_send_full_costmap: true
+        inflation_radius: 0.85
+      always_send_full_costmap: false
 
 map_server:
   ros__parameters:
@@ -267,14 +267,20 @@ map_saver:
 planner_server:
   ros__parameters:
     use_sim_time: true
-    expected_planner_frequency: 5.0
+    expected_planner_frequency: 1.0
     planner_plugins: ["GridBased"]
     costmap_update_timeout: 1.0
     GridBased:
-      plugin: "nav2_navfn_planner::NavfnPlanner"
+      plugin: nav2_smac_planner::SmacPlanner2D
       tolerance: 0.5
-      use_astar: false
+      downsample_costmap: false
+      downsampling_factor: 1
       allow_unknown: true
+      max_iterations: 1000000
+      max_on_approach_iterations: 1000
+      max_planning_time: 2.0
+      cost_travel_multiplier: 2.0
+      use_final_approach_orientation: false
 
 smoother_server:
   ros__parameters:
