@@ -235,7 +235,7 @@ def generate_launch_description():
                               default_value=os.path.join(nav2_pkg, 'map', 'yard_map.yaml'),
                               description='Full path to the map YAML file'),
         DeclareLaunchArgument('params_file',
-                              default_value=os.path.join(nav2_pkg, 'params', 'marsrover_params.yaml'),
+                              default_value=os.path.join(nav2_pkg, 'params', 'AStarPlanner.yaml'),
                               description='Full path to the custom Nav2 parameters YAML file'),
         DeclareLaunchArgument('autostart', default_value='true',
                               choices=['true', 'false'],
