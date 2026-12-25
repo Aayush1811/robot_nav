@@ -1,6 +1,6 @@
 # ROS 2 Jazzy Nav2
 
-This document summarizes the complete architecture, localization pipeline, map lifecycle, and planning workflow for navigating the MarsYard rover in Gazebo using **ROS 2 Jazzy** and **Nav2**, including how a custom **A\*** global planner integrates into the system.
+This document summarizes the complete architecture, localization pipeline, map lifecycle, and planning workflow for navigating the MarsYard rover in Gazebo using **ROS 2 Jazzy** and **Nav2**.
 
 ## 1. High-Level System Architecture
 
@@ -11,7 +11,7 @@ The navigation stack runs as **four connected pipelines**—each with one clear 
 * **Chain C (Goal & Global Planning):** Turns a goal click into a full-yard path `/plan` *(global planner algorithms)*.
 * **Chain D (Local Control & Motion):** Turns `/plan` into safe wheel speeds on `/cmd_vel` *(Local planner algorithms)*.
 
-### Visual Diagram (Mermaid — renders on GitHub / VS Code)
+### Visual Diagram 
 
 ```mermaid
 flowchart TD
@@ -54,7 +54,7 @@ flowchart TD
     end
 ```
 
-### Plain-Text Flow (if Mermaid does not render)
+### Plain-Text Flow
 
 ```text
 CHAIN A — LOCAL ODOMETRY (smooth motion from sensors)
