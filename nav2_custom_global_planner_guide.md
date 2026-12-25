@@ -189,3 +189,65 @@ global_planner_plugin.xml               ->  <library path="simple_astar_planner"
    
    ```
 
+
+
+## What `planner_server` Needs to Generate a Global Path
+
+### 1. Runtime Inputs (Live Data While Running)
+
+* **Planning request / goal (`/compute_path_to_pose` or `/compute_path_through_poses` actions)**
+  * Sent by `bt_navigator` (or a `BasicNavigator` script) to trigger path planning.
+  * `ComputePathToPose` fields:
+    * `goal`: Target pose (`PoseStamped`).
+    * `start`: Optional custom start pose (`PoseStamped`).
+    * `use_start`: Boolean flag. When `true`, plans from `start`; when `false` (the usual case during live navigation), ignores `start` and reads the robot's live pose from TF.
+    * `planner_id`: Selects which plugin in `planner_plugins` to run (for example, `"GridBased"`). Leaving it blank uses the single/default planner.
+  * `ComputePathThroughPoses` follows the same structure, replacing the single `goal` with a sequence of waypoint `goals`.
+
+* **Static map (`/map`)**
+  * Published by `map_server` (or a SLAM node such as `slam_toolbox` during live mapping), **not** AMCL.
+  * Consumed by the `static_layer` in `global_costmap` to supply fixed walls and known free/unknown space.
+
+* **Live sensor obstacles**
+  * Published by the LiDAR or Gazebo bridge and consumed by the `obstacle_layer` to mark and clear dynamic or newly detected obstacles.
+  * A 2D LiDAR publishes `LaserScan` (`/scan`) directly; a depth camera or 3D LiDAR publishes `PointCloud2`.
+  * Both `ObstacleLayer` and `VoxelLayer` accept `data_type: "PointCloud2"` directly, so converting `PointCloud2` to `LaserScan` is only needed if a 2D-only consumer such as AMCL also requires it.
+
+
+* **TF transforms (`/tf` and `/tf_static`)**
+  * `map` → `odom`: Broadcast by `amcl` (when `tf_broadcast: true`) after matching scans against `/map`.
+  * `odom` → `base_footprint`: Published by your EKF / odometry node.
+  * `base_footprint` → sensor frames: Static transforms published by `robot_state_publisher` so obstacle hits project accurately onto the costmap.
+  * Together, these locate the robot in `map` and transform sensor hits and goal poses into the `map` frame.
+
+* **Simulation clock (`/clock`)**
+  * Published by Gazebo when `use_sim_time: true` to keep costmap timestamps, timeouts, and path header timestamps synchronized.
+  * Not used on real hardware when `use_sim_time: false`.
+
+---
+
+### 2. Startup & Control Inputs
+
+* **YAML parameters (`nav2_params.yaml`)**
+  * `planner_server` settings: `use_sim_time`, `expected_planner_frequency`, `costmap_update_timeout`, and `planner_plugins`.
+  * Selected planner plugin keys (under `GridBased:`): `plugin`, `allow_unknown`, and `cost_weight`.
+  * `global_costmap` settings: `global_frame`, `robot_base_frame`, `footprint`, `resolution`, `track_unknown_space`, `inflation_radius`, and layer definitions.
+  * An optional `/global_costmap/footprint` topic is also available if you need to change the robot's footprint shape dynamically at runtime.
+
+* **Planner plugin library (`.so` file)**
+  * Discovered through `pluginlib` and `global_planner_plugin.xml` (for example, `libsimple_astar_planner.so`).
+
+* **Lifecycle commands**
+  * `configure`, `activate`, `deactivate`, `cleanup`, and `shutdown` service calls, typically managed by `lifecycle_manager_navigation`.
+
+---
+
+### 3. Output (Produced Per Request)
+
+* **Global path (`nav_msgs::msg::Path` on `/plan`)**
+  * Returned by your plugin's `createPlan(start, goal, cancel_checker)` method.
+  * Handed to `bt_navigator` (which passes it to `controller_server` / MPPI) and displayed in RViz2.
+
+---
+
+
