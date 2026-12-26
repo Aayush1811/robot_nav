@@ -26,7 +26,7 @@ def generate_launch_description():
                 'use_sim_time': use_sim_time,
                 'target_frame': 'base_footprint',
                 'transform_tolerance': 0.05,
-                'min_height': 0.35,          # Raise to 0.15 if MarsYard slopes trigger false hits
+                'min_height': 0.20,          # Raise to 0.15 if MarsYard slopes trigger false hits
                 'max_height': 1.0,           # Captures obstacles up to 1.0 m above base_footprint
                 'angle_min': -0.7592,        # -cam_hfov / 2 (-1.5184 / 2 = -43.5 deg)
                 'angle_max': 0.7592,         # +cam_hfov / 2 (+1.5184 / 2 = +43.5 deg)
