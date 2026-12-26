@@ -3,6 +3,7 @@ import rclpy
 from nav2_simple_commander.robot_navigator import BasicNavigator
 from geometry_msgs.msg import PoseStamped
 import tf_transformations
+from rclpy.parameter import Parameter
 
 def create_pose_stamped(navigator, position_x, position_y, rotation_z):
     q_x, q_y, q_z, q_w = tf_transformations.quaternion_from_euler(0.0, 0.0, rotation_z)
@@ -22,7 +23,7 @@ def main():
     # --- Init ROS2 communications and Simple Commander API ---
     rclpy.init()
     nav = BasicNavigator()
-
+    nav.set_parameters([Parameter('use_sim_time', Parameter.Type.BOOL, True)])
     # --- Set initial pose ---
     # !!! Comment if the initial pose is already set !!!
     initial_pose = create_pose_stamped(nav, 0.0, 0.0, 0.0)

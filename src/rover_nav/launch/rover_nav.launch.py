@@ -163,13 +163,13 @@ def _launch_setup(context):
             parameters=[use_sim_time]
         ))
 
-    actions.append(Node(
-                package='rover_gazebo',
-                executable='lidar_odom_icp.py',
-                name='lidar_odom_icp_node',
-                output='screen',
-                parameters=[use_sim_time]
-            ))
+    # actions.append(Node(
+    #             package='rover_gazebo',
+    #             executable='lidar_odom_icp.py',
+    #             name='lidar_odom_icp_node',
+    #             output='screen',
+    #             parameters=[use_sim_time]
+    #         ))
 
     EKF_yaml_path = os.path.join(gz_share, 'config', 'ekf.yaml')
     actions.append(Node(
@@ -179,6 +179,16 @@ def _launch_setup(context):
                 output='screen',
                 parameters=[EKF_yaml_path, use_sim_time]
             ))
+
+
+    actions.append(IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(nav2_pkg, 'launch', 'pointcloud_to_laserscan.launch.py')
+        ),
+        launch_arguments={
+            'use_sim_time': use_sim_time_str
+        }.items()
+    ))
 
 
 
