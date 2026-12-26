@@ -31,7 +31,7 @@
             <update_rate>${cam_update_rate}</update_rate>
             <visualize>false</visualize>
             <topic>camera</topic>
-            <gz_frame_id>camera_depth_optical_frame</gz_frame_id>
+            <gz_frame_id>camera_link</gz_frame_id>
             <camera name="d435">
                 <horizontal_fov>${cam_hfov}</horizontal_fov>
                 <image>
