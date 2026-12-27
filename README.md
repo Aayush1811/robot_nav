@@ -50,6 +50,13 @@ Stage 3 (when replacing 2D LiDAR with a 3D depth camera) and Stage 4 (when plugg
 
 ---
 
+## Reference Architecture (Worked Example: MarsYard Rover)
+
+end-to-end view of how all stages connect inside a running **ROS 2 Jazzy + Gazebo** simulation
+[`MarsRover_Navigation.md`](MarsRover_Navigation.md)
+
+---
+
 ## Core Package Installation (Ubuntu 24.04 / ROS 2 Jazzy)
 
 ```bash
