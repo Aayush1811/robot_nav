@@ -37,7 +37,25 @@ amcl:
       y: 0.0
       z: 0.0
       yaw: 1.5708             # Example for default MarsYard start:=S1 facing (0, 14)
+
 ```
+
+## Navigation Sections in `Nav2Param.yaml`
+| :--- | :--- |
+| **`amcl`** | Localizes the rover on `/map` using `/scan` and broadcasts the `map` → `odom` transform. |
+| **`bt_navigator`** | Coordinates `navigate_to_pose` and `navigate_through_poses` behavior trees using `/odometry/filtered`. |
+| **`controller_server`** | Tracks the planned path at `10.0` Hz using `MPPIController` |
+| **`local_costmap`** | Maintains `odom`-frame rolling window with `voxel_layer/obstacle_layer` and `inflation_layer`. |
+| **`global_costmap`** | Maintains the `map`-frame planning costmap combining `static_layer`, `voxel_layer/obstacle_layer`, and `inflation_layer`. |
+| **`map_server`** | Loads and serves the static map file passed through the `map:=` launch argument (`yaml_filename: ""`). |
+| **`map_saver`** | Sets default map-saving thresholds (`0.25` free / `0.65` occupied) and `save_map_timeout: 5.0`. |
+| **`planner_server`** | Computes global paths using global planner algorithm eg. `simple_astar_planner::AStarPlanner`|
+| **`smoother_server`** | Refines planned paths using `nav2_smoother::SimpleSmoother`. |
+| **`behavior_server`** | Executes recovery behaviors (`spin`, `backup`, `drive_on_heading`, `wait`). |
+| **`waypoint_follower`** | Steps through multi-waypoint goals using `WaitAtWaypoint`|
+| **`velocity_smoother`** | Smooths `OPEN_LOOP` velocity commands at `20.0` Hz within accel/decel limits. |
+| **`collision_monitor`** | Filters `cmd_vel_smoothed` into `cmd_vel` using `/scan` against `PolygonStop` and `PolygonSlow`. |
+| **`docking_server`** | Runs autonomous docking via `opennav_docking::SimpleChargingDock` at `50.0` Hz. |
 
 
 ---
