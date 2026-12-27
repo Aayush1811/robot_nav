@@ -14,7 +14,7 @@ A modular, stage-by-stage reference for building a 2D/3D Nav2 navigation pipelin
 
 ---
 
-## Pipeline Flow
+## Navigation Flow
 
 ```text
 Stage 0: Prerequisites (TF: odom -> base_footprint -> sensor, odom, /scan, /cmd_vel)
@@ -39,6 +39,8 @@ Stage 3 (when replacing 2D LiDAR with a 3D depth camera) and Stage 4 (when plugg
 ## Guide Index
 
 ### [`navigation_prerequisites.md`](navigation_prerequisites) 
+
+### [`SLAM_Map_Generation_Guide.md`](SLAM_Map_Generation_Guide) 
 
 | Stage | File | Type | Summary |
 | :--- | :--- | :--- | :--- |
