@@ -39,7 +39,7 @@ Stage 3 (when replacing 2D LiDAR with a 3D depth camera) and Stage 4 (when plugg
 ## Guide Index
 ---
 
-[`navigation_prerequisites.md`](Prerequisites for Navigation) 
+**0**  [`navigation_prerequisites.md`](navigation_prerequisites) 
 
 | Stage | File | Type | Summary |
 | :--- | :--- | :--- | :--- |
