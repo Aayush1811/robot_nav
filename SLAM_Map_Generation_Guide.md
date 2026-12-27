@@ -39,7 +39,6 @@ Launch Gazebo, `robot_state_publisher`, `ros_gz_bridge`, wheel odometry/EKF, and
 ```bash
 ros2 launch rover_gazebo sim.launch.py
 ```
-> **Note:** When mapping, disable/comment out `nav2_bringup/bringup_launch.py` (`slam: 'False'`) inside `sim.launch.py` so `amcl` and `map_server` do not conflict with `slam_toolbox`.
 
 Quick check in a second terminal:
 ```bash
@@ -51,7 +50,6 @@ ros2 run tf2_tools view_frames
 ```bash
 ros2 launch slam_toolbox online_async_launch.py use_sim_time:=True
 ```
-*(If your frames or topic differ from the defaults `map`, `odom`, `base_footprint`, and `/scan`, pass `slam_params_file:=/path/to/mapper_params_online_async.yaml`.)*
 
 ### 5. Configure RViz2 (Live Monitoring)
 Set **Global Options -> Fixed Frame** to `map`, then add:
@@ -63,7 +61,7 @@ Set **Global Options -> Fixed Frame** to `map`, then add:
 ### 6. (Optional) Start Nav2 Navigation Stack
 Only needed if you want to send autonomous Nav2 goals while building the map (skip if driving manually with keyboard/gamepad):
 ```bash
-ros2 launch nav2_bringup navigation_launch.py use_sim_time:=True params_file:=/path/to/AStarPlanner.yaml
+ros2 launch nav2_bringup navigation_launch.py use_sim_time:=True 
 ```
 *(This starts planners/controllers without `amcl` or `map_server`.)*
 
@@ -92,8 +90,6 @@ This saves:
 
 If you already have a Gazebo `world.sdf` file, you can convert the 3D world geometry directly into a 2D occupancy grid (`.yaml` + `.pgm`) without running SLAM or driving the rover.
 
-- **Tool used:** `<CONFIRM EXACT PACKAGE / REPO NAME — e.g., custom script or SDF-to-map generator>`
-- **Command used:** `<INSERT EXACT COMMAND>`
 - **Outputs:** `map.yaml` and `map.pgm`
 - **Pros:** No wheel-slip/odometry drift, fast generation, exact alignment with the Gazebo world coordinates.
 - **Caveats to check:**
