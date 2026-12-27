@@ -38,15 +38,15 @@ Stage 3 (when replacing 2D LiDAR with a 3D depth camera) and Stage 4 (when plugg
 
 ## Guide Index
 
-### [`navigation_prerequisites.md`](navigation_prerequisites) 
+### [`navigation_prerequisites.md`](navigation_prerequisites.md) 
 
-### [`SLAM_Map_Generation_Guide.md`](SLAM_Map_Generation_Guide)
+### [`SLAM_Map_Generation_Guide.md`](SLAM_Map_Generation_Guide.md)
 
-### [`localization_amcl_nav2_bringup.md`](localization_amcl_nav2_bringup) 
+### [`localization_amcl_nav2_bringup.md`](localization_amcl_nav2_bringup.md) 
 
-### [`camera_Integration_voxellayer_tuning.md`](camera_Integration_voxellayer_tuning) 
+### [`camera_Integration_voxellayer_tuning.md`](camera_Integration_voxellayer_tuning.md) 
 
-### [`nav2_custom_global_planner_guide.md`](nav2_custom_global_planner_guide) 
+### [`nav2_custom_global_planner_guide.md`](nav2_custom_global_planner_guide.md) 
 
 ---
 
